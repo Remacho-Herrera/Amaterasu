@@ -1,0 +1,20 @@
+name: Deploy Amaterasu
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Copiar .env de producción
+        run: cp /srv/proyectos/amaterasu/.env .env
+
+      - name: Reconstruir y levantar contenedores
+        run: docker compose up -d --build --remove-orphans
