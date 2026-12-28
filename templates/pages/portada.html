@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block contenido %}
+{% include "partials/navegacion.html" %}
+
+<section class="relojes">
+  {% for (pais, zona) in relojes %}
+  <div class="caja reloj" data-zona="{{ zona }}">
+    <h2>{{ pais }}</h2>
+    <strong>--:--:--</strong>
+    <span></span>
+  </div>
+  {% endfor %}
+</section>
+
+<section class="panel">
+  <a class="tarjeta-mapa" href="#">
+    <img src="/static/img/imagen_portada_mapa.png" alt="">
+    <h2>Mapa</h2>
+  </a>
+
+  <div class="divisor"></div>
+
+  <div class="esferas">
+    <a href="#" title="Ambientación"><i class="fa-solid fa-book-open"></i></a>
+    <a href="#" title="Eventos"><i class="fa-solid fa-fire"></i></a>
+  </div>
+
+  <div class="divisor"></div>
+
+  <div class="caja acciones">
+    <h2>Últimas acciones</h2>
+    <p>Aún no hay actividad.</p>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/relojes.js"></script>
+{% endblock %}
