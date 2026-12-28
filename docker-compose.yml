@@ -1,0 +1,40 @@
+services:
+  app:
+    build: .
+    container_name: amaterasu_app
+    restart: unless-stopped
+    env_file:
+      - .env
+    networks:
+      - internal_actual
+      - proxy_net
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    container_name: amaterasu_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - pg_data_amaterasu:/var/lib/postgresql/data
+    networks:
+      - internal_actual
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pg_data_amaterasu:
+
+networks:
+  internal_actual:
+    driver: bridge
+  proxy_net:
+    external: true
