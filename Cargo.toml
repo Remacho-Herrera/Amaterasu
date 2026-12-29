@@ -7,5 +7,8 @@ edition = "2024"
 askama = "0.16.1"
 axum = "0.8.9"
 dotenvy = "0.15.7"
+thiserror = "2.0.27"
 tokio = { version = "1.55.0", features = ["full"] }
-tower-http = { version = "0.7.1", features = ["fs"] }
+tower-http = { version = "0.7.1", features = ["catch-panic", "fs", "trace"] }
+tracing = "0.1.45"
+tracing-subscriber = { version = "0.3.24", features = ["env-filter"] }

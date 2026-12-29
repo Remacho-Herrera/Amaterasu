@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block titulo %}Error {{ codigo }} · Amaterasu{% endblock %}
+
+{% block contenido %}
+<section class="caja error">
+  <h1>Error {{ codigo }}</h1>
+  <p>{{ mensaje }}</p>
+  <p><a href="/">Volver a la portada</a></p>
+</section>
+{% endblock %}
