@@ -1,5 +1,6 @@
 use askama::Template;
-use axum::{http::StatusCode, response::Html};
+use axum::response::Html;
+use crate::error::AppError;
 
 // (país, zona horaria)
 const RELOJES: &[(&str, &str)] = &[
@@ -15,9 +16,6 @@ struct Portada {
     relojes: &'static [(&'static str, &'static str)],
 }
 
-pub async fn mostrar() -> Result<Html<String>, StatusCode> {
-    Portada { relojes: RELOJES }
-        .render()
-        .map(Html)
-        .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)
+pub async fn mostrar() -> Result<Html<String>, AppError> {
+    Ok(Html(Portada { relojes: RELOJES }.render()?))
 }
